@@ -1,0 +1,446 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300;9..144,500&display=swap">
+<meta name="theme-color" content="#F5F2E9">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Respiro"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title></title>
+<style>
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#F5F2E9;--card:#FBFAF5;--sage:#879B83;--sage-l:#DCE5D8;--sand:#B9A58E;--sand-l:#EFE8DB;--ink:#454B43;--mut:#5B6258;--line:#E3E6D9;--on:#1F251E;--warn:#9A5A3C;--sh:0 1px 2px rgba(69,75,67,.06),0 8px 22px rgba(69,75,67,.06);--ac:var(--sage);--ac2:var(--sage-l);--onac:var(--on);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:22px 18px 108px;max-width:640px;margin:auto}
+h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.01em;line-height:1.2;margin:.2em 0 .3em}
+h1{font-size:2rem}h2{font-size:1.65rem}h3{font-size:1.15rem;margin-top:1em}
+p{margin:.45em 0}b{font-weight:600}.m,small{color:var(--mut)}small{font-size:.82rem;line-height:1.45}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:var(--sh)}
+.card>b:first-child{font:500 1.1rem Fraunces,Georgia,serif}
+button{font:inherit;font-weight:500;min-height:44px;border:0;border-radius:14px;padding:10px 16px;background:var(--sage-l);color:var(--ink);cursor:pointer;transition:background .2s,transform .12s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+button:hover{background:#D0DCCB}button:active{transform:scale(.97)}
+button.p{background:var(--sage);color:var(--on);font-weight:600;box-shadow:0 2px 8px rgba(135,155,131,.35)}button.p:hover{background:#7C9178}
+button.w{display:block;width:100%;margin:10px 0 0}button.p.w{min-height:52px;font-size:1.05rem;border-radius:16px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,input,select,textarea,label{touch-action:manipulation}
+input,select,textarea{font:inherit;font-size:16px;line-height:1.3;color:var(--ink);background:#FFFFFF;border:1.5px solid #7C8A78;border-radius:12px;padding:11px 14px;min-height:48px;width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#76806F;opacity:1}
+input[type=time],input[type=date]{display:block;text-align:left}
+input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em}
+select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1.5l6 6 6-6' fill='none' stroke='%23454B43' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+textarea{min-height:120px;line-height:1.4}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#5A6E56;box-shadow:0 0 0 3px rgba(135,155,131,.38)}
+:focus-visible{outline:2px solid #6C8668;outline-offset:2px}
+input[type=checkbox]{width:24px;height:24px;min-height:0;padding:0;-webkit-appearance:auto;appearance:auto;accent-color:#6C8668}input[type=file]{font-size:16px;padding:10px;min-height:0}input[type=hidden]{display:none}
+label{display:flex;flex-direction:column;gap:6px;flex:1 1 136px;min-width:0;font-size:.82rem;font-weight:500;color:var(--mut)}label>.row{margin:0}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:12px 0}.row>input{flex:1 1 110px;width:auto}
+@media (max-width:340px){.row>label{flex-basis:100%}}
+.li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.li[onclick]{margin:0 -8px;padding:12px 8px;border-radius:12px;transition:background .2s}.li[onclick]:hover{background:rgba(220,229,216,.45)}
+.li.off{opacity:.55}
+.sel{position:relative;width:26px;height:26px;flex:none;border-radius:50%;border:2px solid var(--sage);transition:background .2s}
+.sel.on{background:var(--sage)}.sel.on::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid var(--on);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.bar{height:8px;border-radius:8px;background:var(--sage-l);overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--sage);border-radius:8px;transition:width .5s ease}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{margin:0;min-height:40px;padding:8px 16px;border-radius:999px}
+.days{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+button.dc{width:46px;height:46px;min-height:0;padding:0;border-radius:50%;font-size:.74rem;background:transparent;border:2px solid var(--sage);color:var(--ink)}button.dc.on{background:var(--sage);color:var(--on);font-weight:600}
+button.ic{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;flex:none;background:transparent;color:var(--mut);font-size:1rem}button.ic:hover{background:var(--sage-l)}
+.row>button.ic{width:44px;height:44px;background:var(--sage-l);color:var(--ink);font-size:1.3rem}
+.tb{display:flex;gap:14px;padding:14px;margin:10px 0;border-radius:18px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sage);box-shadow:var(--sh);cursor:pointer;transition:transform .12s}.tb:active{transform:scale(.99)}
+.tb time{min-width:78px;font-weight:600;font-size:.9rem;line-height:1.4;font-variant-numeric:tabular-nums}.tb time small{display:block;font-weight:400}
+.tb.respiro{background:var(--sage-l);border:1px dashed #A5B5A1;border-left:4px dashed #A5B5A1;box-shadow:none}
+.tb.prep{background:transparent;box-shadow:none;border-left-color:var(--sand)}
+.tb.busy{background:var(--sand-l);border-color:#E1D6C3;border-left-color:var(--sand);box-shadow:none;cursor:default}.tb.busy b{font-weight:500;color:var(--mut)}
+.tb.wind{background:#F1EBDF;border-color:#E1D6C3;border-left-color:var(--sand)}
+.tb.done{opacity:.55}.tb.done b{text-decoration:line-through}
+.card.warn{background:#F6EEE2;border-color:#DCC9AE}.warn b{color:var(--warn)}.w2{color:var(--warn)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sage-l);margin:2px}.dot.on{background:var(--sage)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:2px;overflow-x:auto;background:rgba(251,250,245,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1 0 0;min-width:50px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px;background:none;color:var(--mut);font-size:.68rem;font-weight:500;border-radius:14px}
+nav button svg{width:22px;height:22px}nav button.on{background:var(--sage-l);color:#2F3A2E}
+#modal,#off{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px}#modal{z-index:9;background:rgba(69,75,67,.42)}
+#modal>div{background:var(--card);border-radius:24px;padding:22px;width:100%;max-width:440px;max-height:85vh;overflow:auto;box-shadow:0 20px 50px rgba(69,75,67,.25);animation:pop .22s ease}
+#off{z-index:10;background:var(--bg);flex-direction:column;text-align:center}#off b{font:300 3.6rem Fraunces,Georgia,serif;color:var(--ink)}
+#toast{position:fixed;left:16px;right:16px;bottom:92px;margin:0 auto;max-width:520px;z-index:11;display:none;background:var(--ink);color:var(--bg);padding:13px 16px;border-radius:16px;box-shadow:0 10px 30px rgba(69,75,67,.3);animation:pop .2s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (min-width:900px){body{max-width:700px;margin:0 auto 0 max(250px,calc(50vw - 240px));padding:44px 28px 64px}
+nav{top:0;right:auto;bottom:0;width:220px;flex-direction:column;gap:4px;overflow-y:auto;border-top:0;border-right:1px solid var(--line);background:var(--card);padding:32px 14px;-webkit-backdrop-filter:none;backdrop-filter:none}
+nav button{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:12px;min-height:46px;padding:10px 14px;font-size:.95rem}#toast{bottom:28px;left:240px}}
+body.wiz{margin:0 auto!important}.wiz nav{display:none!important}body.wiz #toast{left:16px!important}.wiz{padding-bottom:40px}
+[class=logo]{width:84px;height:84px;margin:4px 0 12px}.logo svg{display:block;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="app"></div><nav id="nav"></nav><div id="modal"></div><div id="off"></div><div id="toast"></div>
+<script>
+/* CONFIGURACAO UNICA DO APP: para trocar o nome, altere somente name/tag/slug. fmt e o identificador interno dos backups (nao mudar, para nao invalidar backups antigos). */
+const APP={name:'Respiro',tag:'organizador de rotina',slug:'respiro',fmt:'respiro'};document.title=APP.name+' · '+APP.tag;
+const SB={url:'https://grjjhtqbmxpnkqviryxf.supabase.co',key:'sb_publishable_VuFdKz6Q_qZabAh-k-iFsg_EnB7U1wP'}; /* Supabase: preenchido apenas na versao hospedada. Vazio = sem login (como antes). */
+const LOGO=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Respiro"><circle cx="256" cy="256" r="256" fill="#879B83"/><g fill="#FFFEFB"><path d="M130.6 380.2C151.8 367.3 180.6 369.4 198.2 397.0C168.6 400.8 139.8 398.7 130.6 380.2Z"/><path d="M168.9 360.4C152.3 334.5 175.1 303.6 207.7 277.6C213.7 315.5 190.9 346.4 168.9 360.4Z"/><path d="M208.0 334.2C234.0 310.0 278.2 298.2 316.1 328.6C273.7 343.7 229.6 355.6 208.0 334.2Z"/><path d="M247.6 302.6C224.7 273.8 248.6 232.4 282.7 195.0C295.1 240.2 271.1 281.6 247.6 302.6Z"/><path d="M287.4 266.7C307.9 240.4 347.3 224.9 386.9 247.6C349.9 267.9 310.5 283.3 287.4 266.7Z"/><path d="M321.5 233.2C301.9 213.9 314.1 182.5 337.6 153.6C350.3 185.4 338.1 216.8 321.5 233.2Z"/><path d="M366.5 186.1C363.1 155.2 382.7 123.2 423.7 113.4C413.7 151.9 394.1 183.9 366.5 186.1Z"/></g><path d="M88.3 393.5C174.7 377.0 273.5 286.5 366.5 186.1" fill="none" stroke="#FFFEFB" stroke-width="4.9" stroke-linecap="round"/></svg>`;
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),uid=()=>Math.random().toString(36).slice(2,9);
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),pd=s=>new Date(s+'T12:00:00');
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)},dow=s=>pd(s).getDay(),weekStart=s=>addDays(s,-((dow(s)+6)%7)),today=()=>ds(new Date());
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()},nx5=()=>Math.ceil(nowMin()/5)*5;
+const T=m=>{const p=m.split(':');return +p[0]*60+ +p[1]},F=m=>pad(Math.floor(m/60))+':'+pad(m%60),hm=m=>Math.floor(m/60)+'h'+pad(m%60);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DOW=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],CATS={obrigatoria:'Obrigatória',importante:'Importante',flexivel:'Flexível',lazer:'Lazer'},EFF={baixo:'Leve',medio:'Médio',alto:'Intenso'},EN={alto:'Alta',medio:'Média',baixo:'Baixa'},PREF={qualquer:'Qualquer hora',manha:'Manhã',tarde:'Tarde',noite:'Noite',fim:'Perto da hora de dormir'};
+const fmtD=s=>pd(s).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'short'});
+/* ---- camada de armazenamento (trocável por API/servidor no futuro) ---- */
+const Store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(typeof toast==='function')toast('Atenção: não consegui salvar neste navegador. Exporte um backup em Config.')}}};
+(function(){try{if(localStorage.getItem('ro:snap:etapa2'))return;const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('ro:')===0&&k.indexOf('ro:snap:')!==0)o[k]=localStorage.getItem(k)}if(Object.keys(o).length)localStorage.setItem('ro:snap:etapa2',JSON.stringify({at:new Date().toISOString(),keys:o}))}catch(e){}})();
+let users=Store.get('ro:users')||[{id:'u1',name:'Eu'}],cur=Store.get('ro:cur')||users[0].id,S,tab='home',vd=today(),availD=today(),draftDays=[];
+const user=()=>users.find(u=>u.id===cur)||users[0],save=()=>Store.set('ro:d:'+cur,S);
+function H(name,cat,dur,effort,pref,days,group,pw,active){return{id:uid(),name,cat,dur,effort,pref,freq:days.length,group,days,pw:pw||null,active:active!==false,prio:cat==='obrigatoria'?3:cat==='importante'?2:1}}
+function seed(){return{cfg:{wake:'',sleep:'',max:'',wind:'',windSteps:[],commute:'',eat:'',recover:'',prep:'',breath:'',lead:10,nStart:true,nBreak:true,nWind:true,nPend:true},busy:[],hab:[],day:{},sel:{},plans:{},log:[],stats:{skip:{},hard:{}},energy:'medio',offline:null,prev:{},profile:{name:'',goals:[]},setup:{done:false,step:0,pick:[]}}}
+function mig(){const M={1:[3],2:[2,4],3:[1,3,5],4:[1,2,4,5],5:[1,2,3,4,5],6:[1,2,3,4,5,6],7:[0,1,2,3,4,5,6]};S.sel=S.sel||{};S.prev=S.prev||{};if(!S.setup)S.setup={done:true,step:0};S.setup.pick=S.setup.pick||[];if(!S.profile)S.profile={name:'',goals:[]};if(S.cfg.wind===undefined)S.cfg.wind=30;if(!Array.isArray(S.cfg.windSteps))S.cfg.windSteps=[];Object.values(S.plans||{}).forEach(P=>P.blocks.forEach(b=>{if(b.type==='act'&&!b.st)b.st=b.done?'concluida':'pendente'}));
+S.hab.forEach(h=>{if(!Array.isArray(h.days)||!h.days.length)h.days=(M[h.freq]||[1,3,5]).slice();h.freq=h.days.length;if(h.pw===undefined)h.pw=null});
+Object.keys(S.day).forEach(d=>{const keep=[];(S.day[d]||[]).forEach(a=>{if(a.hid&&hab(a.hid)){S.sel[d]=S.sel[d]||[];if(!S.sel[d].includes(a.hid))S.sel[d].push(a.hid)}else keep.push(a)});S.day[d]=keep})}
+function load(){S=Store.get('ro:d:'+cur);if(S&&(!Array.isArray(S.hab)||!S.cfg||!Array.isArray(S.busy))){Store.set('ro:corrupt:'+cur,S);S=null}S=S||seed();mig();save()}
+/* ---- disponibilidade ---- */
+const match=(it,d)=>it.once?it.once===d:!((it.from&&d<it.from)||(it.to&&d>it.to))&&it.days.includes(dow(d));
+function busyFor(d){const r=[];S.busy.forEach(it=>{const s=T(it.start),e=T(it.end);if(e>s){if(match(it,d))r.push([s,e,it.name])}else{if(match(it,d))r.push([s,1440,it.name]);if(match(it,addDays(d,-1)))r.push([0,e,it.name])}});return r.sort((a,b)=>a[0]-b[0])}
+const cut=(iv,x)=>iv.flatMap(v=>x[1]<=v[0]||x[0]>=v[1]?[v]:[[v[0],Math.max(v[0],x[0])],[Math.min(v[1],x[1]),v[1]]]).filter(v=>v[1]-v[0]>=15);
+function freeIv(date,from,end,extra){const c=S.cfg,rb=busyFor(date);let iv=[],cu=T(c.wake);
+let tr=0;rb.forEach(x=>{if(x[0]>cu)iv.push([cu+tr,x[0]-+c.commute]);if(x[1]>cu){cu=x[1];tr=x[1]-x[0]>=60?+c.commute+ +c.eat+ +c.recover:0}});
+iv.push([cu+tr,end]);
+iv=iv.map(v=>[v[0],Math.min(v[1],end)]).filter(v=>v[1]-v[0]>=15);
+return(extra||[]).concat(from?[[0,from]]:[]).reduce(cut,iv)}
+const sumIv=iv=>iv.reduce((s,v)=>s+v[1]-v[0],0);
+/* ---- motor de organização ---- */
+const mk=(a,s,e,why)=>({id:uid(),type:'act',name:a.name,s,e,cat:a.cat,effort:a.effort,done:false,st:'pendente',why,ref:a.ref||a.id,hid:a.hid,pw:a.pw&&a.pw.s&&a.pw.e?a.pw.s+'–'+a.pw.e:null});
+function plan(date,acts,energy,from,extra){const c=S.cfg;
+const run=end=>{const bl=[],over=[],wind=end-WD(),wk=[0,6].includes(dow(date));
+bl.push({id:uid(),type:'wind',name:'Rotina de dormir',s:wind,e:end,why:windWhy()});
+let lim=wind;acts.filter(a=>a.pref==='fim').forEach(a=>{const s=lim-a.dur;bl.push(mk(a,s,lim,'Perto do fim do dia, como você prefere'));lim=s-5});
+let iv=freeIv(date,from,lim,extra),rest=acts.filter(a=>a.pref!=='fim');
+if(energy==='baixo')rest=rest.filter(a=>{const rm=a.cat==='flexivel'||(a.effort==='alto'&&a.cat!=='obrigatoria');if(rm)over.push({...a,why:'Energia baixa hoje: fica para outro dia'});return!rm});
+const rank={obrigatoria:0,importante:1,lazer:2,flexivel:3};
+rest.forEach(a=>{a.learned=(S.stats.hard[a.name]||0)>=2;a.p=a.prio+(a.deadline&&a.deadline<=addDays(date,2)?1:0)+(a.learned?.5:0)});
+rest.sort((x,y)=>rank[x.cat]-rank[y.cat]||y.p-x.p);
+const Fm=sumIv(iv);let tot=0;
+rest=rest.filter(a=>{if(a.cat==='flexivel'||a.cat==='lazer')return true;if(a.cat==='obrigatoria'){tot+=a.dur;return true}
+if(tot+a.dur>Fm*.7||(wk&&tot+a.dur>180)){over.push({...a,why:wk?'Fim de semana protegido contra sobrecarga':'Para não ocupar todo o seu tempo livre'});return false}tot+=a.dur;return true});
+for(const a of rest){const pre=a.effort==='alto'?+c.prep:0,gp=a.effort==='alto'?Math.round(c.breath*1.5):a.effort==='medio'?+c.breath:0,need=pre+a.dur;
+const pw=a.pw&&a.pw.s&&a.pw.e&&T(a.pw.e)>T(a.pw.s)?[T(a.pw.s),T(a.pw.e)]:null,w=pw||{manha:[0,720],tarde:[720,1080],noite:[1080,1440]}[a.pref]||null,fb=busyFor(date)[0];let pk=null,bs=1e9;
+for(const v of iv)for(let s=v[0];s+need<=v[1];s+=5){const as=s+pre,ov=w?Math.max(0,Math.min(as+a.dur,w[1])-Math.max(as,w[0])):a.dur,sc=w?a.dur-ov:(fb&&v[1]<=fb[0]?1:0);if(sc<bs){bs=sc;pk=[v,s,sc]}}
+const okp=pk&&(a.cat==='obrigatoria'||a.cat==='importante'||(pw?pk[2]<=a.dur/2:pk[2]===0));
+if(!okp){over.push({...a,why:'Não coube no período preferido ou no tempo livre'});continue}
+const v=pk[0],s0=pk[1],ok=pk[2]===0||!w,e0=s0+need,g=Math.min(gp,v[1]-e0);
+if(pre)bl.push({id:uid(),type:'prep',name:'Preparar-se',s:s0,e:s0+pre,why:'Tempo de preparação antes de '+a.name});
+bl.push(mk(a,s0+pre,e0,(pw?(ok?'Dentro da janela preferida ':'Perto da janela preferida ')+a.pw.s+'–'+a.pw.e+(ok?'':' (não havia espaço exato)'):w?(ok?'Dentro do período preferido':'Fora do período preferido (não havia espaço)'):'Melhor horário livre disponível')+' · prioridade '+['','baixa','média','alta'][Math.round(a.prio)]+(a.learned?' · colocada antes das atividades intensas, pois você costuma adiá-la depois delas':'')));
+if(g>=5)bl.push({id:uid(),type:'respiro',name:'Momento de respiro',s:e0,e:e0+g,sug:a.effort==='alto'?'Descansar, beber água, longe do celular':'Ler, pintar ou não fazer nada',why:'Pausa após atividade '+EFF[a.effort].toLowerCase()});
+iv=iv.flatMap(x=>x===v?[[x[0],s0],[e0+g,x[1]]]:[x]).filter(x=>x[1]-x[0]>=15)}
+return{bl,over}};
+let r=run(T(c.sleep)),notes=[];const ob=x=>x.over.filter(o=>o.cat==='obrigatoria').length;
+if(ob(r)){const r2=run(T(c.max));if(ob(r2)<ob(r)){r=r2;notes.push('Usei o limite máximo de descanso ('+c.max+') para caber as obrigatórias.')}}
+r.bl.sort((x,y)=>x.s-y.s);return{blocks:r.bl,over:r.over,notes}}
+function organize(date){const P=S.plans[date],done=P?P.blocks.filter(b=>b.type==='act'&&(b.done||b.st==='cancelada'||b.st==='transferida')):[],ids=new Set(done.map(b=>b.ref));
+const dh=new Set(done.map(b=>b.hid).filter(Boolean)),hs=(S.sel[date]||[]).map(hab).filter(h=>h&&h.active&&h.days.includes(dow(date))).map(h=>({id:'h'+h.id+date,hid:h.id,name:h.name,cat:h.cat,dur:h.dur,prio:h.prio,effort:h.effort,pref:h.pref,pw:h.pw}));
+const acts=hs.concat(S.day[date]||[]).filter(a=>!ids.has(a.id)&&!(a.hid&&dh.has(a.hid))).map(a=>({...a,ref:a.id}));
+const r=plan(date,acts,S.energy,date===today()?nx5():0,done.filter(b=>b.done).map(b=>[b.s,b.e]));
+if(P)S.prev[date]=JSON.stringify(P);S.plans[date]={blocks:done.concat(r.blocks).sort((x,y)=>x.s-y.s),over:r.over,notes:r.notes};save();return S.plans[date]}
+/* ---- rotina → lista do dia ---- */
+const hab=id=>S.hab.find(h=>h.id===id);
+const did=(h,d)=>S.log.some(l=>l.ref===h.id&&l.date===d)||(d>=today()&&(S.day[d]||[]).some(a=>a.hid===h.id));
+const cnt=(h,a,b)=>{let n=0;for(let d=a;d<=b;d=addDays(d,1))if(did(h,d))n++;return n};
+function due(h,d){if(!h.active||(h.days&&!h.days.includes(dow(d)))||did(h,d))return false;
+if(d>weekStart(d)&&cnt(h,weekStart(d),addDays(d,-1))>=h.freq)return false;if(d===weekStart(d)&&0>=h.freq)return false;
+const y=addDays(d,-1);if(h.freq<=4&&did(h,y))return false;
+if(h.group&&S.hab.some(o=>o.id!==h.id&&o.group===h.group&&did(o,y)))return false;
+if(h.group&&['cardio','forca'].includes(h.group)&&(S.day[d]||[]).some(a=>['cardio','forca'].includes((hab(a.hid)||{}).group)))return false;return true}
+function pull(d){const L=S.day[d]=S.day[d]||[];let n=0;S.hab.forEach(h=>{if(due(h,d)){L.push({id:uid(),hid:h.id,name:h.name,cat:h.cat,dur:h.dur,prio:h.prio,effort:h.effort,pref:h.pref});n++}});save();return n}
+/* ---- ações ---- */
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
+function go(t){tab=t;saveUI();render();scrollTo(0,0)}
+function openModal(h){const m=$('#modal');m.innerHTML='<div>'+h+'</div>';m.style.display='flex'}
+function closeM(){$('#modal').style.display='none'}
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeM()};
+function setE(e){S.energy=e;save();render()}
+function sh(n){vd=addDays(vd,n);saveUI();render()}
+const g=id=>$('#'+id).value;
+
+const rmA=id=>{S.day[vd]=S.day[vd].filter(a=>a.id!==id);save();render()};
+function doOrg(){if(!(S.day[vd]||[]).length&&!(S.sel[vd]||[]).length){toast('Selecione rotinas ou adicione uma atividade pontual');return}const P=organize(vd);render();toast(P.over.length?'Algumas atividades não couberam. Veja os avisos.':'Programação sugerida pronta')}
+function moveTom(id){const t=addDays(vd,1),o=(S.plans[vd]?S.plans[vd].over:[]).find(x=>x.id===id),it=(S.day[vd]||[]).find(a=>a.id===id);let m='Passou para amanhã';
+if(it){S.day[vd]=S.day[vd].filter(a=>a.id!==id);(S.day[t]=S.day[t]||[]).push({...it,id:uid()})}
+else if(o&&o.hid){S.sel[vd]=(S.sel[vd]||[]).filter(x=>x!==o.hid);const h=hab(o.hid);if(h&&h.days.includes(dow(t))){S.sel[t]=S.sel[t]||[];if(!S.sel[t].includes(o.hid))S.sel[t].push(o.hid)}else m='Essa rotina não está prevista para amanhã; ficou fora do dia.'}
+if(S.plans[vd])S.plans[vd].over=S.plans[vd].over.filter(x=>x.id!==id);save();render();toast(m)}
+function orgWeek(){const t=today(),end=addDays(weekStart(t),6);for(let d=t;d<=end;d=addDays(d,1)){if(!(S.sel[d]||[]).length)S.sel[d]=S.hab.filter(h=>h.active&&h.days.includes(dow(d))).map(h=>h.id);organize(d)}vd=t;save();render();toast('Semana organizada')}
+function tgl(i,el){const k=draftDays.indexOf(i);k<0?draftDays.push(i):draftDays.splice(k,1);el.classList.toggle('p')}
+/* ===== AUTENTICACAO: Supabase Auth via API REST. Sem chave secreta. Cadastro somente por convite (cadastro publico desligado no servidor). ===== */
+const perfisCard=()=>`<div class=card><b>Perfis neste aparelho</b><div class=row>${users.map(u=>`<button class="${u.id===cur?'p':''}" onclick="switchU('${u.id}')">${esc(u.name)}</button>`).join('')}</div><div class=row><label>Nome do perfil atual<input value="${esc(user().name)}" onchange="user().name=this.value.trim()||'Eu';Store.set('ro:users',users);render()"></label></div><div class=row><label>Novo perfil<input id=un></label><button onclick="addU()">Criar</button></div><small>Cada perfil tem dados separados, mas não há senha: contas reais exigem servidor.</small></div>`;
+const SBON=!!(SB.url&&SB.key);
+const AU={st:SBON?'boot':'off',msg:'',busy:false,sess:null,prof:null,tmp:null,email:'',fromCfg:false};
+const AK='ro:auth';
+const ERR={invalid_credentials:'E-mail ou senha incorretos.',email_not_confirmed:'Confirme seu e-mail antes de entrar.',over_email_send_rate_limit:'Muitos e-mails enviados. Aguarde alguns minutos e tente de novo.',over_request_rate_limit:'Muitas tentativas. Aguarde um pouco.',weak_password:'Senha fraca. Use ao menos 8 caracteres.',same_password:'A nova senha precisa ser diferente da anterior.',otp_expired:'Este link expirou ou já foi usado. Peça um novo.',user_banned:'Esta conta está bloqueada.',signup_disabled:'O cadastro é somente por convite.'};
+const eCode=r=>r&&r.j&&(r.j.error_code||r.j.code);
+async function sbFetch(path,o){o=o||{};const hd={apikey:SB.key,'Content-Type':'application/json'};if(o.tok)hd.Authorization='Bearer '+o.tok;const r=await fetch(SB.url+path,{method:o.method||'GET',headers:Object.assign(hd,o.h||{}),body:o.body?JSON.stringify(o.body):undefined});let j=null;try{j=await r.json()}catch(e){}return{ok:r.ok,status:r.status,j}}
+function saveSess(j){const s={at:j.access_token,rt:j.refresh_token,exp:+j.expires_at||Math.floor(Date.now()/1000)+(+j.expires_in||3600),uid:j.user.id,email:j.user.email};Store.set(AK,s);AU.sess=s}
+function dropSess(){try{localStorage.removeItem(AK)}catch(e){}AU.sess=null;AU.prof=null}
+async function ensureFresh(){const s=AU.sess;if(!s||s.exp-60>Date.now()/1000)return;
+try{const r=await sbFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.rt}});
+if(r.ok&&r.j&&r.j.access_token){saveSess(r.j);return}
+if(r.status>=400&&r.status<500){dropSess();AU.st='login';AU.msg='Sua sessão expirou. Entre novamente.'}}catch(e){}}
+async function loadProfile(){try{const r=await sbFetch('/rest/v1/profiles?select=id,email,display_name,is_admin&id=eq.'+AU.sess.uid,{tok:AU.sess.at});AU.prof=r.ok&&Array.isArray(r.j)&&r.j[0]?r.j[0]:null}catch(e){AU.prof=null}}
+const isBlank=id=>{const d=Store.get('ro:d:'+id);return !d||(!(d.setup&&d.setup.done)&&!(d.hab&&d.hab.length)&&!(d.busy&&d.busy.length))};
+const legacyList=()=>{const used=Object.values(Store.get('ro:links')||{});return users.filter(u=>!used.includes(u.id)&&!isBlank(u.id))};
+function linkTo(pid){const L=Store.get('ro:links')||{};L[AU.sess.uid]=pid;Store.set('ro:links',L)}
+function useProfile(pid){cur=pid;Store.set('ro:cur',pid);load();restoreUI()}
+function bindLocal(){const s=AU.sess,L=Store.get('ro:links')||{};
+if(L[s.uid]&&users.some(u=>u.id===L[s.uid])){useProfile(L[s.uid]);AU.st='in';return}
+if(AU.prof&&AU.prof.is_admin&&legacyList().length){AU.st='link';AU.fromCfg=false;return}
+const used=Object.values(L),free=users.find(u=>!used.includes(u.id)&&isBlank(u.id));let pid;
+if(free)pid=free.id;else{pid=uid();users.push({id:pid,name:String(s.email||'').split('@')[0]});Store.set('ro:users',users)}
+linkTo(pid);useProfile(pid);AU.st='in'}
+async function afterLogin(){await loadProfile();bindLocal()}
+function linkYes(id){if(!(AU.prof&&AU.prof.is_admin))return;if(AU.fromCfg&&!isBlank(cur)){toast('Seu perfil atual já tem dados.');return}linkTo(id);useProfile(id);AU.st='in';AU.fromCfg=false;render();toast('Dados deste aparelho vinculados à sua conta. Nada foi enviado nem apagado.')}
+function linkNo(){const s=AU.sess,pid=uid();users.push({id:pid,name:String(s.email||'').split('@')[0]});Store.set('ro:users',users);linkTo(pid);useProfile(pid);AU.st='in';render()}
+async function authInit(){if(!SBON)return;
+try{const hs=location.hash.replace(/^#/,''),p=new URLSearchParams(hs);
+if(hs&&(p.get('access_token')||p.get('error'))){history.replaceState(null,'',location.pathname+location.search);
+if(p.get('error')){AU.st='login';AU.msg=ERR[p.get('error_code')]||'Link inválido ou expirado. Peça um novo convite ou recupere a senha.';render();return}
+AU.tmp={at:p.get('access_token'),rt:p.get('refresh_token'),exp:p.get('expires_at'),ty:p.get('type')};
+const r=await sbFetch('/auth/v1/user',{tok:AU.tmp.at});
+if(r.ok&&r.j&&r.j.id){AU.tmp.uid=r.j.id;AU.tmp.email=r.j.email;AU.st='setpw';AU.msg=''}else{AU.tmp=null;AU.st='login';AU.msg=ERR.otp_expired}
+render();return}
+const s=Store.get(AK);if(!s||!s.at||!s.uid){AU.st='login';render();return}
+AU.sess=s;await ensureFresh();if(AU.sess)await afterLogin();else AU.st='login';render();
+setInterval(()=>{if(AU.sess)ensureFresh()},300000)}
+catch(e){AU.st=AU.sess?'in':'login';if(AU.sess)try{bindLocal()}catch(x){}render()}}
+async function doLogin(){const e=g('ae').trim(),p=g('ap');AU.email=e;if(!e||!p){AU.msg='Informe e-mail e senha.';render();return}
+AU.busy=true;AU.msg='';render();
+try{const r=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:{email:e,password:p}});
+if(r.ok&&r.j&&r.j.access_token){saveSess(r.j);await afterLogin();AU.email=''}else AU.msg=ERR[eCode(r)]||'Não foi possível entrar. Confira e-mail e senha.'}
+catch(x){AU.msg='Sem conexão. Verifique a internet e tente de novo.'}
+AU.busy=false;render()}
+async function doForgot(){const e=g('ae').trim();AU.email=e;if(!e){AU.msg='Informe seu e-mail.';render();return}
+AU.busy=true;AU.msg='';render();
+try{const r=await sbFetch('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:{email:e}});
+AU.msg=r.ok?'Se esse e-mail estiver cadastrado, enviamos um link para redefinir a senha. Confira também a caixa de spam.':(ERR[eCode(r)]||'Não foi possível enviar agora. Tente mais tarde.')}
+catch(x){AU.msg='Sem conexão. Verifique a internet e tente de novo.'}
+AU.busy=false;AU.st='forgot';render()}
+async function doSetPw(){const a=g('np'),b=g('np2');
+if(a.length<8){AU.msg='A senha precisa ter ao menos 8 caracteres.';render();return}
+if(a!==b){AU.msg='As duas senhas não são iguais.';render();return}
+AU.busy=true;AU.msg='';render();
+try{const r=await sbFetch('/auth/v1/user',{method:'PUT',tok:AU.tmp.at,body:{password:a}});
+if(r.ok){saveSess({access_token:AU.tmp.at,refresh_token:AU.tmp.rt,expires_at:AU.tmp.exp,expires_in:3600,user:{id:AU.tmp.uid,email:AU.tmp.email}});AU.tmp=null;await afterLogin()}
+else AU.msg=ERR[eCode(r)]||'Não foi possível definir a senha. Peça um novo link.'}
+catch(x){AU.msg='Sem conexão. Verifique a internet e tente de novo.'}
+AU.busy=false;render()}
+async function doLogout(){const s=AU.sess;try{if(s)await sbFetch('/auth/v1/logout?scope=local',{method:'POST',tok:s.at})}catch(e){}
+dropSess();AU.st='login';AU.msg='Você saiu da conta.';AU.email='';render()}
+function authView(){if(!SBON||AU.st==='in'||AU.st==='off')return null;
+const lg=`<div class=logo>${LOGO}</div>`,ms=AU.msg?`<p class=m role=alert>${esc(AU.msg)}</p>`:'',d=AU.busy?' disabled':'',ev=esc(AU.email||'');
+if(AU.st==='boot')return lg+'<p class=m>Carregando…</p>';
+if(AU.st==='login')return`${lg}<h1>Entrar no ${APP.name}</h1><p class=m>O acesso é somente por convite. Se você recebeu um convite, abra o link que veio no e-mail para criar a sua senha.</p>${ms}<form class=card onsubmit="doLogin();return false"><div class=row><label>E-mail<input id=ae type=email autocomplete=username inputmode=email value="${ev}"></label></div><div class=row><label>Senha<input id=ap type=password autocomplete=current-password></label></div><button class="p w" type=submit${d}>${AU.busy?'Entrando…':'Entrar'}</button><button class=w type=button onclick="AU.st='forgot';AU.msg='';render()">Esqueci minha senha</button></form>`;
+if(AU.st==='forgot')return`${lg}<h1>Recuperar senha</h1><p class=m>Informe o e-mail da sua conta e enviaremos um link para criar uma nova senha.</p>${ms}<form class=card onsubmit="doForgot();return false"><div class=row><label>E-mail<input id=ae type=email autocomplete=username inputmode=email value="${ev}"></label></div><button class="p w" type=submit${d}>${AU.busy?'Enviando…':'Enviar link'}</button><button class=w type=button onclick="AU.st='login';AU.msg='';render()">Voltar ao login</button></form>`;
+if(AU.st==='setpw')return`${lg}<h1>${AU.tmp&&AU.tmp.ty==='invite'?'Bem-vinda! Crie sua senha':'Criar nova senha'}</h1><p class=m>${esc(AU.tmp?AU.tmp.email:'')}<br>Use ao menos 8 caracteres.</p>${ms}<form class=card onsubmit="doSetPw();return false"><div class=row><label>Nova senha<input id=np type=password autocomplete=new-password></label></div><div class=row><label>Repita a senha<input id=np2 type=password autocomplete=new-password></label></div><button class="p w" type=submit${d}>${AU.busy?'Salvando…':'Salvar senha e entrar'}</button></form>`;
+if(AU.st==='link'){const L=legacyList();return`${lg}<h1>Dados encontrados neste aparelho</h1><p class=m>Há ${L.length} perfil(is) com dados salvos aqui. Vincule o seu à sua conta para continuar com as suas rotinas. Nada é enviado para a nuvem e nada é apagado.</p><div class=card>${L.map(u=>`<button class=w onclick="linkYes('${u.id}')">Vincular o perfil “${esc(u.name)}”</button>`).join('')}${AU.fromCfg?'<button class=w onclick="AU.st=\'in\';AU.fromCfg=false;render()">Cancelar</button>':'<button class=w onclick="linkNo()">Começar com um perfil vazio</button>'}</div>`}
+return null}
+const contaCard=()=>{const s=AU.sess||{},p=AU.prof||{};return`<div class=card><b>Minha conta</b><p class=m>${esc(s.email||'')}${p.is_admin?' · administradora':''}</p><button class=w onclick="doLogout()">Sair da conta</button><button class=w onclick="secCheck()">Verificar segurança da conta</button>${p.is_admin&&isBlank(cur)&&legacyList().length?'<button class=w onclick="AU.st=\'link\';AU.fromCfg=true;render()">Vincular dados antigos deste aparelho</button>':''}<small>Seus dados continuam salvos neste aparelho. A sincronização entre aparelhos vem na próxima etapa.</small></div>`};
+async function secCheck(){if(!AU.sess)return;openModal('<h3>Verificando…</h3><p class=m>Testando o servidor de verdade.</p>');await ensureFresh();const s=AU.sess,u=s.uid,R=[];
+const q=async(l,f)=>{try{const v=await f();R.push([l,v])}catch(e){R.push([l,false])}};
+const G=(p,t)=>sbFetch(p,{tok:t}),P=(p,b)=>sbFetch(p,{method:'PATCH',tok:s.at,h:{Prefer:'return=representation'},body:b}),empty=r=>!r.ok||(Array.isArray(r.j)&&r.j.length===0);
+await q('Vejo a minha própria linha de perfil',async()=>{const r=await G('/rest/v1/profiles?select=id&id=eq.'+u,s.at);return r.ok&&r.j.length===1});
+await q('Não vejo linhas de outras contas',async()=>{const r=await G('/rest/v1/profiles?select=id&id=neq.'+u,s.at);return r.ok&&r.j.length===0});
+await q('A lista geral de perfis só tem a minha',async()=>{const r=await G('/rest/v1/profiles?select=id',s.at);return r.ok&&r.j.length===1&&r.j[0].id===u});
+await q('Tabela de dados (etapa 4): só a minha, ou vazia',async()=>{const r=await G('/rest/v1/user_data?select=user_id',s.at);return r.ok&&r.j.every(x=>x.user_id===u)});
+await q('Sem login, nada é lido',async()=>empty(await G('/rest/v1/profiles?select=id')));
+await q('Não consigo alterar o perfil de outra conta',async()=>empty(await P('/rest/v1/profiles?id=neq.'+u,{display_name:'x'})));
+if(!(AU.prof&&AU.prof.is_admin))await q('Não consigo me tornar administradora',async()=>{const r=await P('/rest/v1/profiles?id=eq.'+u,{is_admin:true});return !(r.ok&&Array.isArray(r.j)&&r.j[0]&&r.j[0].is_admin)});
+const ok=R.every(x=>x[1]);openModal('<h3>'+(ok?'Tudo certo':'Atenção: há falhas')+'</h3><p class=m>Resultado dos testes feitos agora no seu servidor:</p>'+R.map(x=>`<div class=li><span>${x[0]}</span><b>${x[1]?'✓':'✗'}</b></div>`).join('')+(ok?'':'<p class=m>Confira se o SQL da etapa 3 foi executado por completo.</p>')+'<button class=w onclick="closeM()">Fechar</button>')}
+let editBid=null,nh={freq:3,days:[]};
+const TPL=[['run','Corrida','importante',40,'alto','noite','cardio',['saude']],['str','Exercícios de força','importante',30,'alto','noite','forca',['saude']],['walk','Caminhada','importante',30,'medio','qualquer','',['saude']],['stretch','Alongamento ou yoga','importante',20,'baixo','qualquer','',['saude','descanso']],['lang','Estudar um idioma','importante',25,'medio','noite','',['estudos']],['uni','Estudos da faculdade','obrigatoria',60,'alto','noite','',['estudos']],['exam','Estudar para concurso','importante',60,'alto','noite','',['estudos','carreira']],['read','Leitura','lazer',20,'baixo','noite','',['leitura','descanso']],['pray','Momento espiritual (oração, meditação)','importante',10,'baixo','fim','',['espiritual']],['art','Pintura ou desenho','lazer',45,'baixo','noite','',['hobbies','descanso']],['craft','Artesanato ou cerâmica','lazer',90,'medio','tarde','',['hobbies']],['fam','Tempo com família e amigos','lazer',60,'baixo','qualquer','',['familia']],['home','Organizar a casa','flexivel',30,'medio','qualquer','',['casa']]];
+const GOALS={saude:'Saúde e exercícios',estudos:'Estudos',carreira:'Carreira',espiritual:'Espiritualidade',leitura:'Leitura',hobbies:'Hobbies',descanso:'Descanso e bem-estar',familia:'Família e amigos',casa:'Casa e organização'};
+const WS=['Boas-vindas','Horários fixos','Sono','Transições','Objetivos','Atividades','Detalhes','Preferências','Resumo'];
+function wiz(){const st=S.setup,i=st.step,n=WS.length,c=S.cfg,gl=S.profile.goals,pk=st.pick||[];let b='';
+const nb=(id,k,l)=>`<label>${l}<input id=${id} type=number min=0 max=180 inputmode=numeric value="${c[k]}"></label>`;
+if(i===0)b=`<div class=logo>${LOGO}</div><h1>Boas-vindas ao ${APP.name}</h1><p class=m>Vamos montar a sua rotina do zero. Nada vem preenchido: você informa seus horários e escolhe suas atividades. Leva uns 5 minutos e tudo pode ser mudado depois.</p><div class=card><label>Como podemos te chamar?<input id=wn value="${esc(S.profile.name||'')}" autocomplete=given-name></label></div>`;
+else if(i===1)b=`<h2>Seus horários fixos</h2><p class=m>Trabalho, faculdade, cursos, consultas e qualquer período em que você não pode fazer outras coisas. O app só sugere atividades nos horários livres. Se tiver intervalo no meio do expediente (almoço, por exemplo), cadastre como outro horário.</p>`+(S.busy.length?`<div class=card>${S.busy.map(x=>`<div class=li><span>${esc(x.name)} ${x.start}–${x.end}<br><small>${x.once?'Só em '+x.once:x.days.map(d=>DOW[d]).join(', ')}</small></span><button class=ic onclick="delBusy('${x.id}')" aria-label="Remover">✕</button></div>`).join('')}</div>`:'')+`<div class=card><b>Adicionar horário</b><div class=row><label>Nome<input id=bn placeholder="Trabalho, faculdade..."></label></div><div class=row><label>Início<input id=bs type=time></label><label>Término<input id=be type=time></label></div><small>Término antes do início = vira a meia-noite.</small><div class=chips>${DO.map(d=>`<button class="${draftDays.includes(d)?'p':''}" onclick="tgl(${d},this)">${DOW[d]}</button>`).join('')}</div><input type=hidden id=bo value=week><input type=hidden id=bd><input type=hidden id=bf><input type=hidden id=bt><button class=w onclick="saveBusy()">Adicionar horário</button></div><small>Sem horários fixos? Pode continuar direto.</small>`;
+else if(i===2)b=`<h2>Seu sono</h2><p class=m>O app reserva a preparação para dormir e nunca sugere atividades depois do seu limite. Ele considera que você acorda e dorme no mesmo dia (por exemplo, acorda às 06:00 e dorme às 22:00).</p><div class=card><div class=row><label>Costumo acordar às<input id=wk type=time value="${c.wake}"></label><label>Quero dormir às<input id=sl type=time value="${c.sleep}"></label></div><div class=row><label>Limite máximo para dormir<input id=mx type=time value="${c.max}"></label><label>Preparação antes de dormir (min)<input id=wd type=number min=5 max=180 inputmode=numeric value="${c.wind}"></label></div><small>Preparação: higiene, dentes, banho e cuidados pessoais. Depois você pode detalhar por etapas em Config.</small></div>`;
+else if(i===3)b=`<h2>Tempos de transição</h2><p class=m>O app não presume que você está livre assim que termina um compromisso. Informe, em minutos (pode ser 0).</p><div class=card><div class=row>${nb('tc','commute','Deslocamento')}${nb('te','eat','Alimentação após o compromisso')}</div><div class=row>${nb('tr','recover','Recuperação após o trabalho')}${nb('tp','prep','Preparação antes de atividades intensas')}</div></div>`;
+else if(i===4)b=`<h2>Seus objetivos</h2><p class=m>O que importa para você agora? Isso ajuda a sugerir atividades no próximo passo. Escolha várias ou nenhuma.</p><div class=chips>${Object.keys(GOALS).map(k=>`<button class="${gl.includes(k)?'p':''}" onclick="tgG('${k}')">${GOALS[k]}</button>`).join('')}</div>`;
+else if(i===5){const sg=t=>t[7].some(x=>gl.includes(x)),ls=TPL.slice().sort((a,b)=>sg(b)-sg(a)),cu=S.hab.filter(h=>!h.tpl);
+b=`<h2>Suas atividades</h2><p class=m>Toque na bolinha das que fazem parte da sua rotina. No próximo passo você escolhe os dias e a duração de cada uma.</p><div class=card>${ls.map(t=>`<div class=li onclick="tgT('${t[0]}')"><span class="sel${pk.includes(t[0])?' on':''}"></span><span style="flex:1;margin-left:10px">${t[1]}${sg(t)?' <small>sugerida pelos seus objetivos</small>':''}</span></div>`).join('')}</div><div class=card><b>Outra atividade</b><div class=row><label>Nome<input id=ca></label><label>Minutos<input id=cm type=number value=30></label></div><button class=w onclick="addCustom()">Adicionar</button>${cu.length?'<small>Adicionadas: '+cu.map(h=>esc(h.name)).join(', ')+'</small>':''}</div>`}
+else if(i===6)b=`<h2>Dias e horários</h2><p class=m>Escolha quantas vezes por semana e em quais dias. O horário preferido é opcional e funciona como preferência, não como compromisso fixo.</p>`+S.hab.map(h=>`<div class=card><b>${esc(h.name)}</b><div class=row><label>Minutos<input type=number value=${h.dur} onchange="setH('${h.id}','dur',this.value)"></label><label>Vezes por semana<select onchange="setFreq('${h.id}',this.value)">${[1,2,3,4,5,6,7].map(k=>`<option value=${k}${k===h.freq?' selected':''}>${k}x</option>`).join('')}</select></label></div><small>Em quais dias?</small><div id="dp-${h.id}">${dayPick(h.days,h.freq,h.id)}</div><div class=row><label>Horário preferido (opcional)<div class=row><input type=time value="${h.pw?h.pw.s:''}" onchange="setPW('${h.id}','s',this.value)"><input type=time value="${h.pw?h.pw.e:''}" onchange="setPW('${h.id}','e',this.value)"></div></label></div><button onclick="wDel('${h.id}')">Remover atividade</button></div>`).join('');
+else if(i===7){const ck=(k,l)=>`<div class=li><span>${l}</span><input type=checkbox ${c[k]?'checked':''} onchange="setCfg('${k}',this.checked)"></div>`;
+b=`<h2>Preferências de organização</h2><p class=m>Ajustes finos. Tudo pode ser mudado depois em Config.</p><div class=card><label>Tempo de respiro entre atividades (min)<input id=br type=number min=0 max=60 inputmode=numeric value="${c.breath}"></label></div><div class=card><b>Lembretes</b><div class=row><label>Avisar antes<select onchange="setCfg('lead',this.value,1)">${[5,10,15].map(m=>`<option${m==c.lead?' selected':''} value=${m}>${m} min</option>`).join('')}</select></label></div>${ck('nStart','Início de atividades')}${ck('nBreak','Fim do momento de respiro')}${ck('nWind','Hora de desacelerar e dormir')}${ck('nPend','Atividade pendente (sem pressão)')}<button class=w onclick="askPerm()">Permitir notificações do navegador</button></div>`}
+else b=`<h2>Tudo pronto, ${esc(S.profile.name)}</h2><div class=card><b>Resumo</b><p class=m>${S.busy.length} horário(s) fixo(s) · acorda ${c.wake} · dorme ${c.sleep} (limite ${c.max}) · preparação ${WD()} min · ${S.hab.length} atividade(s) na rotina</p></div><p class=m>Ao concluir, vá em Organizar, toque nas atividades de hoje e peça a organização automática. Seus dados são salvos automaticamente neste aparelho.</p>`;
+return`<div class=bar><i style="width:${(i+1)/n*100}%"></i></div><small>Passo ${i+1} de ${n} · ${WS[i]}</small>`+b+`<div class=row><button onclick="wBack()"${i?'':' style="visibility:hidden"'}>Voltar</button><button class=p onclick="wNext()" style="flex:1">${i===n-1?'Concluir e começar':'Continuar'}</button></div>`}
+function mkTpl(k){const t=TPL.find(x=>x[0]===k),h=H(t[1],t[2],t[3],t[4],t[5],[],t[6]);h.freq=3;h.tpl=k;return h}
+function syncTpl(){const pk=S.setup.pick||[];S.hab=S.hab.filter(h=>!h.tpl||pk.includes(h.tpl));pk.forEach(k=>{if(!S.hab.some(h=>h.tpl===k))S.hab.push(mkTpl(k))})}
+function tgT(k){const a=S.setup.pick=S.setup.pick||[],i=a.indexOf(k);i<0?a.push(k):a.splice(i,1);save();render()}
+function tgG(k){const a=S.profile.goals,i=a.indexOf(k);i<0?a.push(k):a.splice(i,1);save();render()}
+function addCustom(){const n=g('ca').trim(),m=+g('cm')||20;if(!n){toast('Dê um nome à atividade');return}if(S.hab.some(h=>h.name.toLowerCase()===n.toLowerCase())){toast('Essa atividade já existe');return}const h=H(n,'importante',m,'medio','qualquer',[],'');h.freq=3;S.hab.push(h);save();render();toast('Adicionada. Você escolhe os dias no passo Dias e horários.')}
+function wDel(id){const h=hab(id);if(h&&h.tpl)S.setup.pick=(S.setup.pick||[]).filter(x=>x!==h.tpl);delH(id)}
+function wNext(){const st=S.setup,i=st.step,c=S.cfg;
+if(i===0){const n=g('wn').trim();if(!n){toast('Informe seu nome');return}S.profile.name=n;user().name=n;Store.set('ro:users',users)}
+else if(i===2){const a=g('wk'),b=g('sl'),m=g('mx'),w=+g('wd');if(!a||!b||!m){toast('Informe os três horários');return}
+if(T(a)>=T(b)){toast('Você precisa acordar antes de dormir no mesmo dia (ex.: 06:00 e 22:00)');return}
+if(T(m)<T(b)){toast('O limite máximo não pode ser antes do horário desejado');return}
+if(!(w>=5&&w<=180)){toast('Preparação para dormir: entre 5 e 180 minutos');return}
+if(T(b)-w<=T(a)+60){toast('Esse tempo de preparação deixa menos de 1h entre acordar e começar a preparação');return}
+c.wake=a;c.sleep=b;c.max=m;c.wind=w;c.windSteps=[]}
+else if(i===3){const v=['tc','te','tr','tp'].map(x=>g(x));if(v.some(x=>x===''||!(+x>=0&&+x<=180))){toast('Preencha os quatro tempos (pode ser 0)');return}c.commute=+v[0];c.eat=+v[1];c.recover=+v[2];c.prep=+v[3]}
+else if(i===5)syncTpl();
+else if(i===6){const bad=S.hab.find(h=>h.days.length!==h.freq);if(bad){toast('Escolha '+bad.freq+' dia(s) para '+bad.name);return}}
+else if(i===7){const b=g('br');if(b===''||!(+b>=0&&+b<=60)){toast('Informe o tempo de respiro (pode ser 0)');return}c.breath=+b}
+else if(i===8){finishWiz();return}
+st.step=i+1;if(st.step===6&&!S.hab.length)st.step=7;save();render();scrollTo(0,0)}
+function wBack(){const st=S.setup;if(st.step>0){st.step--;if(st.step===6&&!S.hab.length)st.step=5;save();render();scrollTo(0,0)}}
+function finishWiz(){if(!S.cfg.wake||!S.cfg.sleep||!S.cfg.max){toast('Faltam seus horários de sono');S.setup.step=2;save();render();return}S.setup={done:true,step:0,pick:[]};vd=today();tab='home';save();saveUI();render();toast('Tudo pronto! Escolha as atividades do dia e toque em Organizar.')}
+function snapUI(){const s=Store.get('ro:snap:etapa2');openModal(s?'<h3>Cópia interna</h3><p class=m>Criada em '+esc(String(s.at).slice(0,16).replace('T',' '))+', antes da configuração inicial por perfil. Restaurar volta os perfis que existiam naquela data ao estado daquele momento. Os dados atuais ficam guardados antes.</p><button class="p w" onclick="restoreSnap()">Restaurar cópia</button><button class=w onclick="closeM()">Cancelar</button>':'<h3>Cópia interna</h3><p class=m>Nenhuma cópia foi criada neste aparelho.</p><button class=w onclick="closeM()">Fechar</button>')}
+function restoreSnap(){const s=Store.get('ro:snap:etapa2');if(!s)return;const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('ro:')===0&&k.indexOf('ro:snap:')!==0&&k.indexOf('ro:pre-')!==0&&k!=='ro:auth')o[k]=localStorage.getItem(k)}Store.set('ro:pre-snap-restore',{at:new Date().toISOString(),keys:o});Object.keys(s.keys).forEach(k=>localStorage.setItem(k,s.keys[k]));users=Store.get('ro:users')||users;cur=Store.get('ro:cur')||users[0].id;closeM();load();render();toast('Cópia restaurada')}
+const WD=()=>{const s=S.cfg.windSteps;return s&&s.length?s.reduce((a,x)=>a+(+x.m||0),0):+S.cfg.wind||30};
+const windWhy=()=>{const s=S.cfg.windSteps;return s&&s.length?'Etapas: '+s.map(x=>x.n+' '+x.m+' min').join(' · '):'Higiene, organizar o amanhã e desconectar do celular'};
+function windUI(){const st=S.cfg.windSteps||[],tot=WD(),ini=T(S.cfg.sleep)-tot;
+return`<p style="margin-bottom:0">Preparação para dormir: <b>${tot} min</b> <small>(${F(Math.max(0,ini))}–${S.cfg.sleep})</small></p>`+(st.length?st.map((x,i)=>`<div class=row><label>Etapa<input value="${esc(x.n)}" onchange="setStep(${i},'n',this.value)"></label><label>Min<input type=number min=1 max=120 value=${x.m} onchange="setStep(${i},'m',this.value)"></label><button onclick="delStep(${i})" class=ic aria-label="Remover">✕</button></div>`).join('')+`<button class=w onclick="addStep()">Adicionar etapa</button><button class=w onclick="noSteps()">Usar só a duração total</button>`:`<div class=row><label>Duração total (min)<input type=number min=5 max=180 value=${S.cfg.wind} onchange="setWind(this.value)"></label></div><button class=w onclick="yesSteps()">Personalizar etapas (higiene, banho, cuidados…)</button>`)+(ini<T(S.cfg.wake)+60?'<br><small class=w2>Atenção: esse tempo deixa pouco espaço no dia.</small>':'')+'<br><small>O app reserva exatamente esse tempo antes de dormir. Reorganize o dia para aplicar à programação já feita.</small>'}
+function setWind(v){v=+v;if(!(v>=5&&v<=180)){toast('Escolha entre 5 e 180 minutos');render();return}S.cfg.wind=v;save();render();toast('Preparação para dormir: '+v+' min')}
+function yesSteps(){S.cfg.windSteps=[{n:'Preparação',m:+S.cfg.wind||30}];save();render()}
+function noSteps(){S.cfg.wind=Math.min(180,WD());S.cfg.windSteps=[];save();render()}
+function addStep(){S.cfg.windSteps.push({n:'Nova etapa',m:5});save();render()}
+function delStep(i){if(S.cfg.windSteps.length>1)S.cfg.wind=WD()-(+S.cfg.windSteps[i].m||0);S.cfg.windSteps.splice(i,1);save();render()}
+function setStep(i,k,v){const x=S.cfg.windSteps[i];if(k==='m'){v=+v;if(!(v>=1&&v<=120)){toast('Escolha entre 1 e 120 minutos');render();return}}else v=String(v).trim()||'Etapa';x[k]=v;if(WD()>180){toast('A soma das etapas passa de 180 min');x.m=5}save();render()}
+function saveUI(){Store.set('ro:ui:'+cur,{tab,vd,at:today()})}
+function restoreUI(){const u=Store.get('ro:ui:'+cur);if(u&&u.at===today()&&V[u.tab]){tab=u.tab;vd=u.vd}}
+function undoOrg(){const p=S.prev&&S.prev[vd];if(!p)return;S.plans[vd]=JSON.parse(p);delete S.prev[vd];save();render();toast('Programação anterior restaurada')}
+function stCard(){const ws=weekStart(today()),c={concluida:0,pendente:0,cancelada:0,transferida:0};Object.keys(S.plans).forEach(d=>{if(d>=ws)S.plans[d].blocks.forEach(b=>{if(b.type==='act')c[b.st||'pendente']++})});
+const ks=Object.keys(S.plans).sort().reverse().slice(0,10);
+return`<div class=card><b>Atividades da semana</b><p class=m>${c.concluida} concluídas · ${c.pendente} pendentes · ${c.cancelada} canceladas · ${c.transferida} transferidas</p><b>Programações salvas</b>${ks.map(d=>{const a=S.plans[d].blocks.filter(b=>b.type==='act');return`<div class=li style="cursor:pointer" onclick="vd='${d}';go('day')"><span>${fmtD(d)}</span><small>${a.filter(b=>b.done).length}/${a.length} concluídas</small></div>`}).join('')||'<p class=m>Nenhuma ainda.</p>'}</div>`}
+function bk(){const o={app:APP.fmt,v:1,at:new Date().toISOString(),users,cur,data:{}};users.forEach(u=>{o.data[u.id]=u.id===cur?S:Store.get('ro:d:'+u.id)});return JSON.stringify(o)}
+function expBk(){const j=bk();try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download=APP.slug+'-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove()}catch(e){}txtBk()}
+function txtBk(){openModal('<h3>Backup</h3><p class=m>Se o arquivo não baixou (acontece na versão aberta dentro do Claude), copie o texto abaixo e cole em Notas ou envie para você mesma. Para restaurar, use "Colar backup".</p><textarea id=bkt readonly style="width:100%;height:150px">'+esc(bk())+'</textarea><button class="p w" onclick="cpBk()">Copiar texto</button><button class=w onclick="okBk()">Já guardei o backup</button><button class=w onclick="closeM()">Fechar</button>')}
+function cpBk(){const t=document.getElementById('bkt');t.select();t.setSelectionRange(0,999999);let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(ok)toast('Copiado');else if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(()=>toast('Copiado'),()=>toast('Toque e segure no texto para copiar'));else toast('Toque e segure no texto para copiar')}
+function okBk(){S.lastBk=today();save();closeM();render();toast('Backup registrado')}
+function pasteBk(){openModal(`<h3>Colar backup</h3><textarea id=bkt style="width:100%;height:150px"></textarea><button class="p w" onclick="restoreBk(g('bkt'))">Restaurar</button><button class=w onclick="closeM()">Cancelar</button>`)}
+function impBk(f){if(!f)return;const r=new FileReader();r.onload=()=>restoreBk(String(r.result));r.readAsText(f)}
+function restoreBk(t){let o;try{o=JSON.parse(t)}catch(e){toast('Arquivo inválido');return}
+if(!o||o.app!==APP.fmt||!o.data||!Array.isArray(o.users)){toast('Este não é um backup do '+APP.name);return}
+Store.set('ro:pre-restore',{users,cur,data:users.reduce((a,u)=>(a[u.id]=Store.get('ro:d:'+u.id),a),{})});
+o.users.forEach(u=>{if(!users.some(x=>x.id===u.id))users.push(u);Store.set('ro:d:'+u.id,o.data[u.id])});Store.set('ro:users',users);closeM();load();render();toast('Backup restaurado. Os dados anteriores ficaram guardados no aparelho.')}
+const DO=[1,2,3,4,5,6,0],FULL=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+function dayPick(days,f,id){return'<div class=days>'+DO.map(d=>`<button class="dc${days.includes(d)?' on':''}" title="${FULL[d]}" onclick="pickDay('${id}',${d})">${DOW[d]}</button>`).join('')+'</div>'+(days.length<f?`<small class=w2>Escolha mais ${f-days.length} dia(s) para completar ${f}x por semana</small>`:'')}
+function updDP(id,h){const e=$('#dp-'+id);if(e)e.innerHTML=dayPick(h.days,h.freq,id)}
+function pickDay(id,d){const h=id==='new'?nh:hab(id),f=h.freq,i=h.days.indexOf(d);
+if(f===7){toast('Todos os dias estão marcados. Para tirar um, reduza a frequência.');return}
+if(i>=0)h.days.splice(i,1);else if(h.days.length>=f){toast('Você já escolheu '+f+' dia(s). Desmarque um antes de escolher outro.');return}else h.days.push(d);
+if(id!=='new')save();updDP(id,h)}
+function setFreq(id,n){const h=id==='new'?nh:hab(id);h.freq=+n;if(+n===7)h.days=[0,1,2,3,4,5,6];else if(h.days.length>+n)h.days=h.days.slice(0,+n);if(id!=='new')save();updDP(id,h)}
+function setPW(id,k,v){const h=hab(id);h.pw=h.pw||{s:'',e:''};h.pw[k]=v;if(!h.pw.s&&!h.pw.e)h.pw=null;else if(h.pw.s&&h.pw.e&&h.pw.e<=h.pw.s)toast('O término precisa ser depois do início. Enquanto isso, a preferência é ignorada.');save()}
+function tgS(id){const a=S.sel[vd]=S.sel[vd]||[],i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save();render()}
+function selToday(){S.sel[vd]=S.hab.filter(h=>h.active&&h.days.includes(dow(vd))).map(h=>h.id);save();render()}
+function clearSel(){S.sel[vd]=[];save();render()}
+function addOnce(){const n=g('on').trim();if(!n){toast('Dê um nome à atividade');return}if((S.day[vd]||[]).some(a=>a.name.toLowerCase()===n.toLowerCase())){toast('Essa atividade já está no dia');return}(S.day[vd]=S.day[vd]||[]).push({id:uid(),name:n,cat:'importante',dur:+g('od')||30,prio:2,effort:'medio',pref:'qualquer',once:true});save();render();toast('Atividade pontual adicionada')}
+function addHab(){const n=g('xn').trim();if(!n){toast('Dê um nome à rotina');return}if(S.hab.some(h=>h.name.toLowerCase()===n.toLowerCase())){toast('Já existe uma rotina com esse nome');return}
+if(nh.days.length!==nh.freq){toast('Escolha exatamente '+nh.freq+' dia(s) da semana');return}
+const s=g('ws'),e=g('we');if((s||e)&&(!s||!e||e<=s)){toast('Informe início e término do horário preferido, com o término depois do início');return}
+const h=H(n,g('xc'),+g('xd')||20,g('xe'),g('xf'),nh.days.slice(),'',s&&e?{s,e}:null);h.prio=+g('xp');S.hab.push(h);nh={freq:3,days:[]};save();render();toast('Rotina adicionada')}
+function saveBusy(){const n=g('bn').trim(),s=g('bs'),e=g('be'),once=g('bo')==='once'?g('bd'):'';
+if(!n||!s||!e||s===e){toast('Informe nome, início e término diferentes');return}if(once===''&&g('bo')==='once'){toast('Escolha a data');return}if(!once&&!draftDays.length){toast('Escolha ao menos um dia');return}
+const it={id:editBid||uid(),name:n,start:s,end:e,days:draftDays.slice()};if(once)it.once=once;if(g('bf'))it.from=g('bf');if(g('bt'))it.to=g('bt');
+S.busy=editBid?S.busy.map(x=>x.id===editBid?it:x):S.busy.concat(it);editBid=null;draftDays=[];save();render();toast('Disponibilidade atualizada; períodos livres recalculados')}
+function editBusy(id){const it=S.busy.find(x=>x.id===id);editBid=id;draftDays=it.days.slice();render();$('#bn').value=it.name;$('#bs').value=it.start;$('#be').value=it.end;$('#bo').value=it.once?'once':'week';$('#bd').value=it.once||'';$('#bf').value=it.from||'';$('#bt').value=it.to||'';scrollTo(0,document.body.scrollHeight)}
+const delBusy=id=>{S.busy=S.busy.filter(x=>x.id!==id);save();render()};
+function setH(id,k,v){const h=hab(id);h[k]=['dur','freq','prio'].includes(k)?+v:v;save()}
+function togH(id){const h=hab(id);h.active=!h.active;save();render()}
+const delH=id=>{S.hab=S.hab.filter(h=>h.id!==id);save();render()};
+function finishCollege(){S.hab.forEach(h=>{if(h.name==='Faculdade')h.active=false;if(h.name==='Concurso público')h.active=true});save();render();toast('Fase atualizada: concurso público ativo')}
+function setCfg(k,v,num){S.cfg[k]=num?+v:v;save()}
+function askPerm(){if(!('Notification' in window)){toast('Este navegador não oferece notificações. Uso avisos dentro do app.');return}Notification.requestPermission().then(p=>toast(p==='granted'?'Notificações ativadas':'Sem permissão: uso avisos dentro do app'))}
+function switchU(id){cur=id;Store.set('ro:cur',id);load();render()}
+function addU(){const n=g('un').trim();if(!n)return;const u={id:uid(),name:n};users.push(u);Store.set('ro:users',users);switchU(u.id)}
+/* modos */
+function mDelay(){const t=today();if(!S.plans[t]){toast('Organize o dia primeiro');return}
+const P=organize(t);let mv=0;P.over.forEach(o=>{if(o.cat==='flexivel'||o.cat==='lazer'){const tm=addDays(t,1);if(o.hid){S.sel[t]=(S.sel[t]||[]).filter(x=>x!==o.hid);const h=hab(o.hid);if(h&&h.days.includes(dow(tm))){S.sel[tm]=S.sel[tm]||[];if(!S.sel[tm].includes(o.hid))S.sel[tm].push(o.hid)}}else{(S.day[tm]=S.day[tm]||[]).push({...o,id:uid()});S.day[t]=(S.day[t]||[]).filter(x=>x.id!==o.id)}mv++}});
+P.over=P.over.filter(o=>!(o.cat==='flexivel'||o.cat==='lazer'));save();vd=t;go('day');toast('Resto do dia reorganizado'+(mv?'; '+mv+' atividade(s) flexível(is) foram para amanhã':''))}
+function mTired(){S.energy='baixo';const t=today();if((S.day[t]||[]).length||(S.sel[t]||[]).length)organize(t);save();vd=t;go('day');toast('Modo descanso: menos atividades, mais respiro. Descansar também é produtivo.')}
+function mOff(){openModal('<h3>Quero ficar offline</h3><p class=m>Por quanto tempo?</p>'+[15,30,60,120].map(m=>`<button class=w onclick="startOff(${m})">${m<60?m+' minutos':m/60+' h'}</button>`).join('')+'<button class=w onclick="closeM()">Cancelar</button>')}
+function startOff(m){S.offline={until:Date.now()+m*60000};save();closeM();offUI()}
+function endOff(){S.offline=null;save();offUI();const n=nextB();toast(n?'Bem-vinda de volta. Próxima: '+n.name+' às '+F(n.s):'Bem-vinda de volta.');render()}
+function offUI(){const o=$('#off');if(!S.offline){o.style.display='none';return}const r=Math.max(0,S.offline.until-Date.now()),m=Math.floor(r/60000),s=Math.floor(r%60000/1000);
+o.style.display='flex';o.innerHTML=`<p class=m>Desconexão digital</p><b>${pad(m)}:${pad(s)}</b><p class=m>Notificações comuns pausadas.<br>Seus compromissos continuam preservados.</p><button class=p onclick="endOff()">Encerrar agora</button>`}
+/* blocos */
+function nextB(){const P=S.plans[today()];if(!P)return null;const a=P.blocks.filter(b=>b.type==='act'&&!b.done&&b.st!=='cancelada'&&b.st!=='transferida');return a.find(b=>b.e>nowMin())||a[0]||null}
+function edB(id){const b=S.plans[vd].blocks.find(x=>x.id===id);
+openModal(`<h3>${esc(b.name)}</h3><p class=m>${esc(b.sug?b.sug+'. ':'')}${esc(b.why||'')}</p><div class=row><label>Início<input type=time id=ms value="${F(b.s)}"></label><label>Fim<input type=time id=me value="${F(b.e)}"></label></div>
+<button class="p w" onclick="svB('${id}')">Salvar horário</button>${b.type==='act'?`<button class=w onclick="dnB('${id}')">${b.done?'Desfazer conclusão':'Concluir'}</button><button class=w onclick="postB('${id}')">Adiar para amanhã</button>`:''}${b.st==='cancelada'?`<button class=w onclick="reB('${id}')">Reativar</button>`:''}<button class=w onclick="rmB('${id}')">${b.type==='act'?'Cancelar atividade':'Remover da programação'}</button><button class=w onclick="closeM()">Fechar</button>`)}
+function svB(id){const P=S.plans[vd],b=P.blocks.find(x=>x.id===id),s=T(g('ms')),e=T(g('me')),c=S.cfg;
+if(e<=s||s<T(c.wake)||e>T(c.max)){toast('Horário inválido ou além do limite de descanso ('+c.max+')');return}
+if(busyFor(vd).some(x=>s<x[1]&&e>x[0])){toast('Esse horário está ocupado na sua disponibilidade');return}
+if(P.blocks.some(x=>x.id!==id&&x.type!=='respiro'&&x.st!=='cancelada'&&x.st!=='transferida'&&s<x.e&&e>x.s)){toast('Conflita com outra atividade');return}
+b.s=s;b.e=e;P.blocks=P.blocks.filter(x=>x.id===id||x.type!=='respiro'||!(s<x.e&&e>x.s)).sort((x,y)=>x.s-y.s);save();closeM();render()}
+function dnB(id){const b=S.plans[vd].blocks.find(x=>x.id===id);b.done=!b.done;b.st=b.done?'concluida':'pendente';const ref=b.hid||'x:'+b.name;
+if(b.done)S.log.push({date:vd,ref,name:b.name,min:b.e-b.s});else{const i=S.log.map(l=>l.date===vd&&l.ref===ref).lastIndexOf(true);if(i>=0)S.log.splice(i,1)}save();closeM();render()}
+function rmB(id){const P=S.plans[vd],b=P.blocks.find(x=>x.id===id);if(b.type==='act'){if(b.done){toast('Desfaça a conclusão antes de cancelar');return}b.st='cancelada'}else P.blocks=P.blocks.filter(x=>x.id!==id);save();closeM();render()}
+function reB(id){const b=S.plans[vd].blocks.find(x=>x.id===id);b.st='pendente';save();closeM();render()}
+function postB(id){const P=S.plans[vd],b=P.blocks.find(x=>x.id===id),prev=P.blocks.filter(x=>x.type==='act'&&x.e<=b.s).pop();
+S.stats.skip[b.name]=(S.stats.skip[b.name]||0)+1;if(prev&&prev.effort==='alto')S.stats.hard[b.name]=(S.stats.hard[b.name]||0)+1;
+const it=(S.day[vd]||[]).find(a=>a.id===b.ref);if(it){S.day[vd]=S.day[vd].filter(a=>a.id!==b.ref);(S.day[addDays(vd,1)]=S.day[addDays(vd,1)]||[]).push({...it,id:uid()})}else if(b.hid){S.sel[vd]=(S.sel[vd]||[]).filter(x=>x!==b.hid);const tm=addDays(vd,1),h=hab(b.hid);if(h&&h.days.includes(dow(tm))){S.sel[tm]=S.sel[tm]||[];if(!S.sel[tm].includes(b.hid))S.sel[tm].push(b.hid)}}
+b.st='transferida';b.to=addDays(vd,1);save();closeM();render();toast('Transferida para amanhã. Vou lembrar disso nas próximas organizações.')}
+/* ---- telas ---- */
+const sl=(o,v,id,k)=>`<select onchange="setH('${id}','${k}',this.value)">${Object.keys(o).map(x=>`<option value="${x}"${String(x)===String(v)?' selected':''}>${o[x]}</option>`).join('')}</select>`;
+const sel=(id,o,v)=>`<select id=${id}>${Object.keys(o).map(k=>`<option value="${k}"${k===v?' selected':''}>${o[k]}</option>`).join('')}</select>`;
+const actForm=()=>`<div class=row><label>Nome<input id=xn></label></div><div class=row><label>Categoria${sel('xc',CATS,'importante')}</label><label>Duração (min)<input id=xd type=number value=30 min=5></label></div>
+<div class=row><label>Prioridade<select id=xp><option value=3>Alta</option><option value=2 selected>Média</option><option value=1>Baixa</option></select></label><label>Esforço${sel('xe',EFF,'medio')}</label></div>
+<div class=row><label>Período do dia (usado se não houver horário preferido)${sel('xf',PREF,'qualquer')}</label></div><div class=row><label>Horário preferido para realizar esta atividade (opcional)<div class=row><input id=ws type=time><input id=we type=time></div></label></div>
+<div class=row><label>Vezes por semana<select id=xr onchange="setFreq('new',this.value)">${[1,2,3,4,5,6,7].map(n=>`<option value=${n}${n===nh.freq?' selected':''}>${n}x por semana</option>`).join('')}</select></label></div><small>Dias da semana</small><div id="dp-new">${dayPick(nh.days,nh.freq,'new')}</div>`;
+function tl(P){const bz=busyFor(vd).map(x=>({type:'busy',name:x[2],s:x[0],e:x[1]}));
+const all=P.blocks.concat(bz).sort((a,b)=>a.s-b.s);
+return(P.notes||[]).map(n=>`<p class=m>${esc(n)}</p>`).join('')+all.map(b=>`<div class="tb ${b.type}${b.done||b.st==='cancelada'||b.st==='transferida'?' done':''}" ${b.type!=='busy'?`onclick="edB('${b.id}')"`:''}><time>${F(b.s)}–${F(b.e)}<br><small>${b.type==='busy'?'ocupado':b.type==='act'?(b.st==='concluida'?'concluída':b.st==='cancelada'?'cancelada':b.st==='transferida'?'transferida':'sugerido'):''}</small></time><div><b>${esc(b.name)}</b> <small>${b.e-b.s} min</small>${b.pw?`<br><small>Horário preferido: ${b.pw}</small>`:''}${b.type==='act'?`<br><small>${CATS[b.cat]} · ${EFF[b.effort]}</small>`:''}${b.sug?`<br><small>${esc(b.sug)}</small>`:''}${b.why&&b.type!=='busy'?`<br><small>Por quê: ${esc(b.why)}</small>`:''}</div></div>`).join('')
++(P.over.length?`<div class="card warn"><b>Não coube hoje</b>${P.over.map(o=>`<div class=li><span>${esc(o.name)}<br><small>${esc(o.why)}</small></span><button onclick="moveTom('${o.id}')">Amanhã</button></div>`).join('')}${P.over.some(o=>o.cat==='obrigatoria')?'<p><small>Há atividades obrigatórias fora da programação: revise as durações ou os compromissos.</small></p>':''}</div>`:'')}
+const V={
+home(){const t=today(),P=S.plans[t],ab=P?P.blocks.filter(b=>b.type==='act'&&b.st!=='cancelada'&&b.st!=='transferida'):[],dn=ab.filter(b=>b.done).length,n=nextB(),h=new Date().getHours(),fm=sumIv(freeIv(t,nowMin(),T(S.cfg.sleep)-WD()));
+return`<h1>${h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}, ${esc(user().name)}</h1><p class=m>${fmtD(t)}</p>
+<div class=card><b>Resumo do dia</b><p class=m>${ab.length?dn+' de '+ab.length+' atividades concluídas':'Nada organizado ainda'}. Tempo livre até a rotina de dormir: ${hm(fm)}.</p><div class=bar><i style="width:${ab.length?dn/ab.length*100:0}%"></i></div>${n?`<p>Próxima: <b>${esc(n.name)}</b> às ${F(n.s)}</p>`:''}${!S.lastBk||S.lastBk<addDays(today(),-6)?'<small class=m>Dica: faça um backup na aba Config.</small>':''}</div>
+<div class=card><b>Minha energia hoje</b><div class=chips>${['alto','medio','baixo'].map(e=>`<button class="${S.energy===e?'p':''}" onclick="setE('${e}')">${EN[e]}</button>`).join('')}</div></div>
+<button class="p w" onclick="vd=today();go('day')">Organizar meu dia</button>
+<div class=card><b>Modos rápidos</b><button class=w onclick="mDelay()">Meu dia saiu do planejado</button><button class=w onclick="mTired()">Hoje estou cansada</button><button class=w onclick="mOff()">Quero ficar offline</button></div>`},
+day(){const P=S.plans[vd],L=S.day[vd]||[],on=S.sel[vd]||[],d0=dow(vd);
+return`<h2>Organizar meu dia</h2><div class=row><button class=ic aria-label="Dia anterior" onclick="sh(-1)">‹</button><b style="flex:1;text-align:center">${fmtD(vd)}</b><button class=ic aria-label="Próximo dia" onclick="sh(1)">›</button></div>
+<p class=m>Energia: ${EN[S.energy]}. Os horários são sugestões: toque em um bloco para editar.</p>
+<div class=card><b>Minhas rotinas</b> <small>${on.filter(i=>hab(i)).length} selecionada(s) · toque na bolinha</small>${S.hab.map(h=>{const ok=h.active&&h.days.includes(d0);return ok?`<div class=li style="cursor:pointer" onclick="tgS('${h.id}')"><span class="sel${on.includes(h.id)?' on':''}"></span><span style="flex:1;margin-left:10px">${esc(h.name)}<br><small>${h.dur} min${h.pw?' · preferido '+h.pw.s+'–'+h.pw.e:''}</small></span></div>`:`<div class="li off"><span class=sel></span><span style="flex:1;margin-left:10px">${esc(h.name)}<br><small>${h.active?'só em: '+h.days.map(d=>DOW[d]).join(', '):'pausada'}</small></span></div>`}).join('')||'<p class=m>Cadastre rotinas na aba Rotina.</p>'}
+<div class=row><button onclick="selToday()">Selecionar as de hoje</button><button onclick="clearSel()">Limpar seleção</button></div></div>
+<div class=card><b>Atividade pontual</b><p class=m>Só para este dia: não vira rotina.</p><div class=row><label>Nome<input id=on></label><label>Duração (min)<input id=od type=number value=30 min=5></label></div><button class=w onclick="addOnce()">Adicionar ao dia</button>${L.map(a=>`<div class=li><span>${esc(a.name)} <small>${a.dur} min</small></span><button onclick="rmA('${a.id}')" class=ic aria-label="Remover">✕</button></div>`).join('')}</div>
+<button class="p w" onclick="doOrg()">Organizar automaticamente</button>${S.prev&&S.prev[vd]?'<button class=w onclick="undoOrg()">Desfazer última reorganização</button>':''}${P?tl(P):''}`},
+week(){const ws=weekStart(today());let h='',st=[];for(let i=0;i<7;i++){const d=addDays(ws,i),bz=busyFor(d).reduce((s,x)=>s+x[1]-x[0],0),fr=sumIv(freeIv(d,0,T(S.cfg.sleep)-WD())),P=S.plans[d],ac=P?P.blocks.filter(b=>b.type==='act'&&b.st!=='cancelada'&&b.st!=='transferida'):[],pl=ac.reduce((s,b)=>s+b.e-b.s,0);st.push([d,fr?pl/fr:0,fr]);
+h+=`<div class=card onclick="vd='${d}';go('day')"><b>${DOW[dow(d)]} ${d.slice(8)}</b> <small>${ac.length} atividades · ocupado ${hm(bz)} · livre ${hm(fr)}</small><div class=bar><i style="width:${Math.min(100,fr?pl/fr*100:0)}%"></i></div></div>`}
+const mx=[...st].sort((a,b)=>b[1]-a[1])[0],fr=[...st].sort((a,b)=>b[2]-a[2])[0];
+return`<h2>Minha semana</h2>${h}<p class=m>Mais carregado: ${DOW[dow(mx[0])]}. Mais tempo livre: ${DOW[dow(fr[0])]}.</p><button class="p w" onclick="orgWeek()">Organizar o resto da semana</button>`},
+avail(){const iv=freeIv(availD,0,T(S.cfg.sleep)-WD()),ws=weekStart(today());
+return`<h2>Minha disponibilidade</h2><div class=card><b>Períodos livres</b><div class=chips>${[0,1,2,3,4,5,6].map(i=>{const d=addDays(ws,i);return`<button class="${d===availD?'p':''}" onclick="availD='${d}';render()">${DOW[dow(d)]}</button>`}).join('')}</div>
+<p>${iv.map(v=>F(v[0])+'–'+F(v[1])).join(' · ')||'Sem períodos livres'}</p><small>Já descontei deslocamento, refeição, recuperação e a rotina de dormir.</small></div>
+<div class=card><b>Períodos ocupados</b>${S.busy.map(b=>`<div class=li><span>${esc(b.name)} ${b.start}–${b.end}<br><small>${b.once?'Só em '+b.once:b.days.map(d=>DOW[d]).join(', ')}${b.from?' · desde '+b.from:''}${b.to?' · até '+b.to:''}</small></span><span><button onclick="editBusy('${b.id}')">Editar</button> <button onclick="delBusy('${b.id}')" class=ic aria-label="Remover">✕</button></span></div>`).join('')||'<p class=m>Nada cadastrado.</p>'}</div>
+<div class=card><h3>${editBid?'Editar':'Novo'} período ocupado</h3><div class=row><label>Nome (trabalho, faculdade, consulta…)<input id=bn></label></div><div class=row><label>Início<input id=bs type=time></label><label>Término<input id=be type=time></label></div><small>Término antes do início = vira a meia-noite (turno noturno).</small>
+<div class=chips>${DOW.map((d,i)=>`<button class="${draftDays.includes(i)?'p':''}" onclick="tgl(${i},this)">${d}</button>`).join('')}</div>
+<div class=row><label>Frequência<select id=bo><option value=week>Toda semana</option><option value=once>Só em uma data</option></select></label><label>Data (se pontual)<input id=bd type=date></label></div>
+<div class=row><label>Vale a partir de<input id=bf type=date></label><label>Até<input id=bt type=date></label></div><button class="p w" onclick="saveBusy()">Salvar</button></div>`},
+rot(){return`<h2>Minha rotina</h2><p class=m>Hábitos e objetivos. Escolha os dias de cada um; na aba Organizar você seleciona o que fazer em cada dia. O horário preferido é uma preferência, não um compromisso fixo.</p>`+S.hab.map(h=>`<div class=card style="${h.active?'':'opacity:.55'}"><div class=row><label>Nome<input value="${esc(h.name)}" onchange="setH('${h.id}','name',this.value)"></label></div><div class=row><label>Minutos<input type=number value=${h.dur} onchange="setH('${h.id}','dur',this.value)"></label><label>Vezes por semana<select onchange="setFreq('${h.id}',this.value)">${[1,2,3,4,5,6,7].map(n=>`<option value=${n}${n===h.freq?' selected':''}>${n}x</option>`).join('')}</select></label></div><small>Dias da semana</small><div id="dp-${h.id}">${dayPick(h.days,h.freq,h.id)}</div><div class=row><label>Período do dia${sl(PREF,h.pref,h.id,'pref')}</label><label>Categoria${sl(CATS,h.cat,h.id,'cat')}</label><label>Esforço${sl(EFF,h.effort,h.id,'effort')}</label><label>Prioridade${sl({3:'Alta',2:'Média',1:'Baixa'},h.prio,h.id,'prio')}</label></div><div class=row><label>Horário preferido (opcional)<div class=row><input type=time value="${h.pw?h.pw.s:''}" onchange="setPW('${h.id}','s',this.value)"><input type=time value="${h.pw?h.pw.e:''}" onchange="setPW('${h.id}','e',this.value)"></div></label></div><div class=row><button onclick="togH('${h.id}')">${h.active?'Pausar':'Ativar'}</button><button onclick="delH('${h.id}')">Excluir</button></div></div>`).join('')
++`<button class=w onclick="finishCollege()">Concluí a faculdade: priorizar concurso</button><div class=card><h3>Novo hábito ou objetivo</h3>${actForm()}<button class=w onclick="addHab()">Adicionar à rotina</button></div>`},
+prog(){const t=today(),ws=weekStart(t);let c28=0;for(let i=0;i<28;i++)if(S.log.some(l=>l.date===addDays(t,-i)))c28++;
+const mo=S.log.filter(l=>l.date.slice(0,7)===t.slice(0,7)).reduce((s,l)=>s+l.min,0);
+return`<h2>Meu progresso</h2><div class=card><b>Constância</b><p class=m>Você teve atividade registrada em ${c28} dos últimos 28 dias. Constância vale mais que quantidade.</p><div class=bar><i style="width:${c28/28*100}%"></i></div><small>${hm(mo)} dedicadas este mês</small></div>`+stCard()
++S.hab.filter(h=>h.active).map(h=>{const w=S.log.filter(l=>l.ref===h.id&&l.date>=ws).length,tot=S.log.filter(l=>l.ref===h.id).length;let d='';for(let i=13;i>=0;i--)d+=`<span class="dot${S.log.some(l=>l.ref===h.id&&l.date===addDays(t,-i))?' on':''}"></span>`;
+return`<div class=card><b>${esc(h.name)}</b> <small>${w}/${h.freq} esta semana · ${tot} no total</small><div class=bar><i style="width:${Math.min(100,w/h.freq*100)}%"></i></div>${d}</div>`}).join('')
++`<p class=m>Adiamentos registrados: ${Object.values(S.stats.skip).reduce((a,b)=>a+b,0)}. Usados para ajustar suas próximas organizações.</p>`},
+cfg(){const c=S.cfg,n=(k,l)=>`<label>${l}<input type=number value=${c[k]} onchange="setCfg('${k}',this.value,1)"></label>`,t=(k,l)=>`<label>${l}<input type=time value=${c[k]} onchange="setCfg('${k}',this.value)"></label>`,ck=(k,l)=>`<div class=li><span>${l}</span><input type=checkbox ${c[k]?'checked':''} onchange="setCfg('${k}',this.checked)"></div>`;
+return`<h2>Configurações</h2><div class=card><b>Sono</b><div class=row>${t('wake','Acordo às')}${t('sleep','Deitar às (meta)')}${t('max','Limite máximo')}</div>${windUI()}</div>
+<div class=card><b>Tempos de transição (min)</b><div class=row>${n('commute','Deslocamento')}${n('eat','Alimentação')}${n('recover','Recuperação pós-trabalho')}${n('prep','Preparação')}${n('breath','Respiro entre atividades')}</div></div>
+<div class=card><b>Notificações</b><div class=row><label>Avisar antes<select onchange="setCfg('lead',this.value,1)">${[5,10,15].map(m=>`<option${m==c.lead?' selected':''} value=${m}>${m} min</option>`).join('')}</select></label></div>${ck('nStart','Início de atividades')}${ck('nBreak','Fim do momento de respiro')}${ck('nWind','Hora de desacelerar e dormir')}${ck('nPend','Atividade pendente (sem pressão)')}<button class=w onclick="askPerm()">Permitir notificações do navegador</button><small>Os avisos funcionam com o app aberto. Notificações com o app fechado exigem um servidor (fase futura).</small></div>
+<div class=card><b>Backup e armazenamento</b><p class=m>Tudo é salvo automaticamente neste aparelho, no armazenamento do navegador. Se os dados do navegador forem apagados, eles se perdem: exporte backups com frequência.</p><small id=pst></small><button class=w onclick="expBk()">Exportar backup (arquivo)</button><button class=w onclick="txtBk()">Ver ou copiar backup como texto</button><label>Importar backup (arquivo)<input type=file accept=".json,application/json" onchange="impBk(this.files[0])"></label><button class=w onclick="pasteBk()">Colar backup</button><button class=w onclick="snapUI()">Cópia interna de segurança</button><small>Último backup: ${S.lastBk||'nunca'}</small></div>
+${SBON?contaCard():perfisCard()}`}};
+const IC={home:'<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1z"/>',day:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M8 12h8M8 16h5"/>',week:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 14h.01M12 14h.01M16 14h.01"/>',avail:'<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',rot:'<path d="M5 12a7 7 0 0 1 12-4.9L19 9M19 12a7 7 0 0 1-12 4.9L5 15"/><path d="M19 4.5V9h-4.5M5 19.5V15h4.5"/>',prog:'<path d="M5 19V11M12 19V5M19 19v-6"/>',cfg:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>'};
+const NAV=[['home','Início'],['day','Organizar'],['week','Semana'],['avail','Disponível'],['rot','Rotina'],['prog','Progresso'],['cfg','Config']];
+$('#nav').innerHTML=NAV.map(n=>`<button data-t="${n[0]}" onclick="go('${n[0]}')" aria-label="${n[1]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n[0]]}</svg><span>${n[1]}</span></button>`).join('');
+function render(){const au=authView(),wz=!!(S.setup&&!S.setup.done);if(document.body)document.body.classList.toggle('wiz',!!au||wz);$('#app').innerHTML=au||(wz?wiz():V[tab]());if(tab==='cfg'&&navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(p=>{const e=$('#pst');if(e)e.textContent=p?'Armazenamento protegido pelo navegador: sim':'Armazenamento protegido pelo navegador: não garantido. Faça backups.'}).catch(()=>{});document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab))}
+/* ---- lembretes ---- */
+const sent=new Set();
+function notify(t,b){if('Notification' in window&&Notification.permission==='granted'){const o={body:b,icon:'icon-192.png',tag:APP.slug},old=()=>{try{new Notification(t,o)}catch(e){}};if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>r?r.showNotification(t,o):old()).catch(old);else old()}toast(t+': '+b)}
+function tick(){if(SBON&&AU.st!=='in')return;if(S.offline){if(Date.now()>=S.offline.until)endOff();else offUI();return}
+const t=today(),P=S.plans[t];if(!P)return;const n=nowMin(),L=+S.cfg.lead,c=S.cfg;
+P.blocks.forEach((b,i)=>{if(b.done||b.st==='cancelada'||b.st==='transferida')return;let at=null,msg='';
+if(b.type==='act'&&c.nStart){at=b.s-L;msg=b.name+' começa em '+L+' min'}
+else if(b.type==='wind'&&c.nWind){at=b.s-L;msg='Hora de desacelerar e se preparar para dormir'}
+else if(b.type==='respiro'&&c.nBreak){at=b.e;const nb=P.blocks.slice(i+1).find(x=>x.type==='act'&&!x.done);msg='Fim do respiro'+(nb?'. Próxima: '+nb.name:'')}
+if(b.type==='act'&&c.nPend&&n>=b.e+15&&n<b.e+17&&!sent.has('p'+b.id)){sent.add('p'+b.id);notify('Pendente','Ainda cabe '+b.name+'? Se hoje não, tudo bem: dá para reorganizar.')}
+if(at!==null&&n>=at&&n<at+2&&!sent.has(b.id)){sent.add(b.id);notify(APP.name,msg)}})}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+load();restoreUI();render();authInit();offUI();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});setInterval(tick,15000);setInterval(()=>{if(S.offline)offUI()},1000);
+</script></body></html>
